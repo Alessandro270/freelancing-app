@@ -6,4 +6,10 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   css: ["./app/assets/css/main.css"],
   vite: { plugins: [tailwindcss()] },
+  modules: ["@pinia/nuxt"],
+  runtimeConfig: {
+    public: {
+      apiBase: "http://localhost:3000/v1/api",
+    },
+  },
 });

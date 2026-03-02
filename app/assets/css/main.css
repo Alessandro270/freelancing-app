@@ -1,1 +1,212 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+
+  --color-accent-50: #fdf4ff;
+  --color-accent-100: #fae8ff;
+  --color-accent-200: #f5d0fe;
+  --color-accent-300: #f0abfc;
+  --color-accent-400: #e879f9;
+  --color-accent-500: #d946ef;
+  --color-accent-600: #c026d3;
+  --color-accent-700: #a21caf;
+  --color-accent-800: #86198f;
+  --color-accent-900: #701a75;
+
+  --color-surface-900: #0f1117;
+  --color-surface-800: #1a1d27;
+  --color-surface-700: #252836;
+  --color-surface-600: #2e3346;
+  --color-surface-500: #3a4057;
+  --color-surface-400: #6b7280;
+  --color-surface-300: #9ca3af;
+  --color-surface-200: #d1d5db;
+  --color-surface-100: #f3f4f6;
+  --color-surface-50: #f9fafb;
+
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #06b6d4;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --radius-card: 1rem;
+  --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface-900 text-surface-100 font-sans antialiased;
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -20%,
+      rgba(37, 99, 235, 0.15),
+      transparent
+    );
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-800;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-500 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-500;
+  }
+}
+
+/** Utility Classes **/
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-semibold text-sm transition-all duration-200 cursor-pointer border-0 outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface-900 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+@utility input {
+  @apply w-full px-4 py-2.5 rounded-lg bg-surface-700 border border-surface-600 text-surface-100 placeholder-surface-400 text-sm transition-colors focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500;
+}
+
+@utility badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+}
+
+@utility nav-link {
+  @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium text-surface-300 hover:bg-surface-700 hover:text-white transition-all duration-150;
+}
+
+@layer components {
+  /* Glass card */
+  .card {
+    @apply bg-surface-800/80 backdrop-blur-sm border border-surface-700 rounded-card shadow-card;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-500 active:bg-primary-700 focus:ring-primary-500;
+  }
+  .btn-secondary {
+    @apply btn bg-surface-700 text-surface-100 hover:bg-surface-600 focus:ring-surface-500;
+  }
+  .btn-accent {
+    @apply btn bg-gradient-to-r from-primary-600 to-accent-600 text-white hover:from-primary-500 hover:to-accent-500 focus:ring-primary-500;
+  }
+  .btn-danger {
+    @apply btn bg-danger/20 text-danger hover:bg-danger hover:text-white border border-danger/30 focus:ring-danger;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-surface-300 hover:bg-surface-700 hover:text-surface-100 focus:ring-surface-500;
+  }
+  .btn-sm {
+    @apply text-xs px-3 py-1.5;
+  }
+  .btn-lg {
+    @apply text-base px-6 py-3;
+  }
+
+  /* Form inputs */
+  .input-label {
+    @apply block text-sm font-medium text-surface-300 mb-1.5;
+  }
+  .input-error {
+    @apply text-xs text-danger mt-1;
+  }
+  .select {
+    @apply input appearance-none cursor-pointer;
+  }
+  .textarea {
+    @apply input resize-none;
+  }
+
+  /* Badges / Status */
+  .badge-open {
+    @apply badge bg-success/20 text-success;
+  }
+  .badge-in_progress {
+    @apply badge bg-info/20 text-info;
+  }
+  .badge-completed {
+    @apply badge bg-primary-500/20 text-primary-400;
+  }
+  .badge-cancelled {
+    @apply badge bg-danger/20 text-danger;
+  }
+  .badge-pending {
+    @apply badge bg-warning/20 text-warning;
+  }
+  .badge-accepted {
+    @apply badge bg-success/20 text-success;
+  }
+  .badge-rejected {
+    @apply badge bg-danger/20 text-danger;
+  }
+  .badge-withdrawn {
+    @apply badge bg-surface-500/30 text-surface-400;
+  }
+  .badge-active {
+    @apply badge bg-success/20 text-success;
+  }
+  .badge-disputed {
+    @apply badge bg-warning/20 text-warning;
+  }
+
+  /* Sidebar link */
+  .nav-link-active {
+    @apply nav-link bg-primary-600/20 text-primary-400 border border-primary-500/20;
+  }
+
+  /* Page layout helpers */
+  .page-title {
+    @apply text-2xl font-bold text-white;
+  }
+  .page-subtitle {
+    @apply text-sm text-surface-400 mt-1;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-white;
+  }
+
+  /* Divider */
+  .divider {
+    @apply border-t border-surface-700 my-4;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    @apply animate-pulse bg-surface-700 rounded;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 to-accent-400 bg-clip-text text-transparent;
+  }
+  .hover-lift {
+    @apply hover:-translate-y-1 hover:shadow-xl transition-all duration-200;
+  }
+}
