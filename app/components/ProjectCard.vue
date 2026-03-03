@@ -17,7 +17,7 @@
       </NuxtLink>
       
       <div class="flex items-center gap-2 text-xs text-surface-400">
-        <span class="font-medium text-surface-300">Empresa XYZ</span>
+        <span class="font-medium text-surface-300">{{ project.client?.firstname ? `${project.client.firstname} ${project.client.lastname}` : 'Cliente' }}</span>
         <span class="w-1 h-1 bg-surface-600 rounded-full"></span>
         <div class="flex items-center gap-1">
           <span class="text-sm">🇦🇴</span>
@@ -67,6 +67,7 @@ defineProps<{
     status: string;
     skills?: string;
     category?: { name: string };
+    client?: { firstname: string; lastname: string };
   };
 }>();
 

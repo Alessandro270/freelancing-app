@@ -36,6 +36,6 @@ const route = useRoute();
 // Define pages that use the two-column discovery layout (Workana style)
 const isDiscoveryPage = computed(() => {
   const discoveryPaths = ['/projects', '/freelancers'];
-  return discoveryPaths.includes(route.path) || route.path === '/dashboard';
+  return discoveryPaths.includes(route.path);
 });
 </script>

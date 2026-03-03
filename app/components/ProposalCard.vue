@@ -2,7 +2,14 @@
   <div class="card p-5 flex flex-col gap-3">
     <div class="flex items-start justify-between gap-2">
       <div class="flex-1 min-w-0">
-        <p class="font-semibold text-white text-sm">{{ proposal.freelancer?.firstname }} {{ proposal.freelancer?.lastname }}</p>
+        <NuxtLink 
+          v-if="proposal.freelancer?.id"
+          :to="`/profile/user/${proposal.freelancer.id}`" 
+          class="font-semibold text-white text-sm hover:text-primary-400 transition-colors"
+        >
+          {{ proposal.freelancer?.firstname }} {{ proposal.freelancer?.lastname }}
+        </NuxtLink>
+        <p v-else class="font-semibold text-white text-sm">{{ proposal.freelancer?.firstname }} {{ proposal.freelancer?.lastname }}</p>
         <p class="text-xs text-surface-400">{{ proposal.freelancer?.email }}</p>
       </div>
       <StatusBadge :status="proposal.status" />
@@ -19,6 +26,13 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
         {{ proposal.deliveryDays }} dias
       </div>
+      <NuxtLink 
+        v-if="proposal.freelancer?.id" 
+        :to="`/profile/user/${proposal.freelancer.id}`"
+        class="ml-auto text-xs text-primary-400 hover:text-primary-300 transition-colors font-medium"
+      >
+        Ver Perfil →
+      </NuxtLink>
     </div>
 
     <div v-if="showActions && proposal.status === 'pending'" class="flex items-center gap-2 pt-2 border-t border-surface-700">

@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col lg:flex-row gap-8">
     <!-- Sidebar Filters (Workana Style) -->
-    <SidebarFilters class="hidden lg:block sticky top-24 h-fit" />
+    <SidebarFilters v-model="filters" class="hidden lg:block sticky top-24 h-fit" />
 
     <!-- Main Content -->
     <div class="flex-1 space-y-8">
@@ -18,6 +18,17 @@
               <option>Maior orçamento</option>
               <option>Menos propostas</option>
             </select>
+        </div>
+      </div>
+
+      <!-- Mobile filters toggle -->
+      <div class="lg:hidden">
+        <button @click="showMobileFilters = !showMobileFilters" class="btn-secondary btn-sm w-full flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
+          {{ showMobileFilters ? 'Esconder Filtros' : 'Mostrar Filtros' }}
+        </button>
+        <div v-if="showMobileFilters" class="mt-4">
+          <SidebarFilters v-model="filters" />
         </div>
       </div>
 
@@ -47,15 +58,17 @@
 
 <script setup lang="ts">
 const api = useApi();
+const route = useRoute();
+
 const loading = ref(true);
 const projects = ref<any[]>([]);
-const categories = ref<any[]>([]);
 const page = ref(1);
 const totalPages = ref(1);
+const showMobileFilters = ref(false);
 
 const filters = reactive({
-  search: "",
-  categoryId: "",
+  search: (route.query.search as string) || "",
+  categoryId: (route.query.categoryId as string) || "",
   status: "",
   minBudget: undefined as number | undefined,
   maxBudget: undefined as number | undefined,
@@ -75,22 +88,17 @@ const fetchProjects = async () => {
   finally { loading.value = false; }
 };
 
-const resetFilters = () => {
-  filters.search = "";
-  filters.categoryId = "";
-  filters.status = "";
-  filters.minBudget = undefined;
-  filters.maxBudget = undefined;
-  page.value = 1;
-};
-
 watch([filters, page], () => fetchProjects(), { deep: true });
 
-onMounted(async () => {
-  try {
-    const catRes = await api.get("/category", { limit: 50 });
-    categories.value = catRes.data ?? catRes ?? [];
-  } catch { /* noop */ }
-  fetchProjects();
+// Watch route query for search bar integration
+watch(() => route.query, (newQuery) => {
+  if (newQuery.search !== undefined) {
+    filters.search = newQuery.search as string;
+  }
+  if (newQuery.categoryId !== undefined) {
+    filters.categoryId = newQuery.categoryId as string;
+  }
 });
+
+onMounted(fetchProjects);
 </script>

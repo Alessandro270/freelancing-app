@@ -8,6 +8,6 @@ export default defineNuxtRouteMiddleware((to) => {
   }
 
   if (authStore.isAuthenticated && to.path.startsWith("/auth/")) {
-    return navigateTo("/dashboard");
+    return navigateTo("/projects");
   }
 });

@@ -33,7 +33,7 @@
         
         <div class="flex items-center gap-3">
             <NuxtLink :to="`/projects/${p.id}`" class="btn-secondary btn-sm px-4">Ver Detalhes</NuxtLink>
-            <button class="btn-primary btn-sm px-4">Gerir Propostas</button>
+            <NuxtLink :to="`/projects/${p.id}`" class="btn-primary btn-sm px-4">Gerir Propostas</NuxtLink>
         </div>
       </div>
     </div>

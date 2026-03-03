@@ -145,7 +145,7 @@ const handleRegister = async () => {
     console.log(res);
 
     authStore.setAuth(res.access_token, res.user);
-    navigateTo("/dashboard");
+    navigateTo("/projects");
   } catch (e: any) {
     error.value = e.message || "Erro ao criar conta";
   } finally {

@@ -47,7 +47,7 @@ const handleLogin = async () => {
   try {
     const res = await api.post("/auth/login", form);
     authStore.setAuth(res.access_token, res.user);
-    navigateTo("/dashboard");
+    navigateTo("/projects");
   } catch (e: any) {
     error.value = e.message || "Credenciais inválidas";
   } finally {

@@ -1,8 +1,8 @@
 <template>
   <Teleport to="body">
     <Transition name="modal">
-      <div v-if="modelValue" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="$emit('update:modelValue', false)" />
+      <div v-if="isVisible" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm" @click="close" />
         <div
           class="relative card w-full z-10 shadow-2xl"
           :class="sizeClass"
@@ -10,7 +10,7 @@
           <!-- Header -->
           <div class="flex items-center justify-between px-6 py-4 border-b border-surface-700">
             <h3 class="text-lg font-semibold text-white">{{ title }}</h3>
-            <button class="btn-ghost p-1.5 rounded-lg" @click="$emit('update:modelValue', false)">
+            <button class="btn-ghost p-1.5 rounded-lg" @click="close">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -32,11 +32,22 @@
 
 <script setup lang="ts">
 const props = defineProps<{
-  modelValue: boolean;
+  modelValue?: boolean;
+  show?: boolean;
   title: string;
   size?: "sm" | "md" | "lg" | "xl";
 }>();
-defineEmits<{ "update:modelValue": [v: boolean] }>();
+const emit = defineEmits<{ 
+  "update:modelValue": [v: boolean];
+  "close": [];
+}>();
+
+const isVisible = computed(() => props.show ?? props.modelValue ?? false);
+
+const close = () => {
+  emit('update:modelValue', false);
+  emit('close');
+};
 
 const sizeClass = computed(() => ({
   sm: "max-w-sm",
